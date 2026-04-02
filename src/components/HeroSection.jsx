@@ -11,7 +11,7 @@ const HeroSection = () => {
         className="text-7xl md:text-9xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-500 pb-2 drop-shadow-[0_0_40px_rgba(255,255,255,0.15)]"
         style={{ fontFamily: "'Outfit', sans-serif" }}
       >
-        Unblur
+        UNBLUR
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 10 }}
@@ -20,7 +20,7 @@ const HeroSection = () => {
         className="text-xl md:text-2xl font-medium text-zinc-400 mt-2 tracking-wide"
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
-        Stop drowning. <span className="text-white font-bold text-glow">Start growing.</span>
+        STOP DROWNING. <span className="text-white font-bold text-glow">START GROWING.</span>
       </motion.p>
     </div>
   );

@@ -33,7 +33,7 @@ const Sidebar = ({ currentView, onViewChange }) => {
         />
         <NavItem 
           icon={<Archive size={24} />} 
-          title="Resource Vault" 
+          title="Resource Hub" 
           active={currentView === 'vault'} 
           onClick={() => onViewChange('vault')}
         />

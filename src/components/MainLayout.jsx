@@ -8,10 +8,33 @@ import ChatInputBar from './ChatInputBar';
 import RobotMascot from './RobotMascot';
 import Background3D from './Background3D';
 import MyJourney from './MyJourney';
+import ResourceHub from './ResourceHub';
+import MyNotes from './MyNotes';
+import NoteEditor from './NoteEditor';
+import ResourceDetail from './ResourceDetail';
+import ResourceSubDetail from './ResourceSubDetail';
 
 const MainLayout = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [currentView, setCurrentView] = useState('home');
+  const [activeNoteTitle, setActiveNoteTitle] = useState('');
+  const [activeResourceTitle, setActiveResourceTitle] = useState('');
+  const [activeSubDetailTitle, setActiveSubDetailTitle] = useState('');
+
+  const enterNoteEditor = (title) => {
+    setActiveNoteTitle(title);
+    setCurrentView('note-editor');
+  };
+
+  const enterResourceDetail = (title) => {
+    setActiveResourceTitle(title);
+    setCurrentView('resource-detail');
+  };
+
+  const enterResourceSubDetail = (title) => {
+    setActiveSubDetailTitle(title);
+    setCurrentView('resource-sub-detail');
+  };
 
   return (
     <motion.div
@@ -22,17 +45,19 @@ const MainLayout = () => {
       animate={{ filter: isHovered ? 'blur(0px)' : 'blur(40px)' }}
       transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* 3D Background & Mascot Layer */}
+      {/* 3D Background Layer */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Canvas camera={{ position: [0, 0, 5], fov: 50 }}>
           <ambientLight intensity={0.5} />
           <directionalLight position={[10, 10, 5]} intensity={1.5} />
           <Environment preset="city" />
           <Background3D />
-          {/* Positon Robot Mascot distinctively to the middle right */}
-          <group position={[3.5, 0, 0]}>
-            <RobotMascot />
-          </group>
+          {/* Conditional Robot Mascot based on view */}
+          {(currentView === 'home' || currentView === 'vault' || currentView === 'resource-detail') && (
+            <group position={[3.5, 0, 0]}>
+              <RobotMascot />
+            </group>
+          )}
         </Canvas>
       </div>
 
@@ -46,6 +71,16 @@ const MainLayout = () => {
             </>
           ) : currentView === 'journey' ? (
             <MyJourney />
+          ) : currentView === 'vault' ? (
+            <ResourceHub onViewChange={setCurrentView} onEnterResourceDetail={enterResourceDetail} />
+          ) : currentView === 'resource-detail' ? (
+            <ResourceDetail title={activeResourceTitle} onBack={() => setCurrentView('vault')} onEnterSubDetail={enterResourceSubDetail} />
+          ) : currentView === 'resource-sub-detail' ? (
+            <ResourceSubDetail title={activeSubDetailTitle} onBack={() => setCurrentView('resource-detail')} />
+          ) : currentView === 'my-notes' ? (
+            <MyNotes onEnterEditor={enterNoteEditor} />
+          ) : currentView === 'note-editor' ? (
+            <NoteEditor title={activeNoteTitle} onBack={() => setCurrentView('my-notes')} />
           ) : (
             <div className="text-zinc-500 text-xl font-light mt-20">Coming Soon: {currentView}</div>
           )}
