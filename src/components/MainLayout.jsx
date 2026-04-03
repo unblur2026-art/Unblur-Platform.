@@ -13,6 +13,11 @@ import MyNotes from './MyNotes';
 import NoteEditor from './NoteEditor';
 import ResourceDetail from './ResourceDetail';
 import ResourceSubDetail from './ResourceSubDetail';
+import Profile from './Profile';
+import EditProfile from './EditProfile';
+import GeneralSettings from './GeneralSettings';
+import SecuritySettings from './SecuritySettings';
+import NotificationSettings from './NotificationSettings';
 
 const MainLayout = () => {
   const [isHovered, setIsHovered] = useState(false);
@@ -53,7 +58,7 @@ const MainLayout = () => {
           <Environment preset="city" />
           <Background3D />
           {/* Conditional Robot Mascot based on view */}
-          {(currentView === 'home' || currentView === 'vault' || currentView === 'resource-detail') && (
+          {(currentView === 'home' || currentView === 'vault' || currentView === 'resource-detail' || currentView === 'profile') && (
             <group position={[3.5, 0, 0]}>
               <RobotMascot />
             </group>
@@ -81,6 +86,16 @@ const MainLayout = () => {
             <MyNotes onEnterEditor={enterNoteEditor} />
           ) : currentView === 'note-editor' ? (
             <NoteEditor title={activeNoteTitle} onBack={() => setCurrentView('my-notes')} />
+          ) : currentView === 'profile' ? (
+            <Profile onViewChange={setCurrentView} />
+          ) : currentView === 'edit-profile' ? (
+            <EditProfile onBack={() => setCurrentView('profile')} />
+          ) : currentView === 'settings-general' ? (
+            <GeneralSettings onBack={() => setCurrentView('profile')} />
+          ) : currentView === 'settings-security' ? (
+            <SecuritySettings onBack={() => setCurrentView('profile')} />
+          ) : currentView === 'settings-notifications' ? (
+            <NotificationSettings onBack={() => setCurrentView('profile')} />
           ) : (
             <div className="text-zinc-500 text-xl font-light mt-20">Coming Soon: {currentView}</div>
           )}
